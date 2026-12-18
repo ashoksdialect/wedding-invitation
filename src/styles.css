@@ -1,0 +1,491 @@
+:root {
+  --ivory: #fbf3e0;
+  --ivory-soft: #e9d9ba;
+  --gold: #eab839;
+  --gold-deep: #b88218;
+  --kumkum: #b5241c;
+  --maroon-glass: rgba(28, 7, 10, 0.72);
+  --maroon-border: rgba(234, 184, 57, 0.36);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #1b070a;
+  color: var(--ivory);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #1b070a;
+  overflow-x: hidden;
+  touch-action: pan-y;
+  min-height: 100svh;
+}
+
+#temple-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.temple-vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 42%,
+    rgba(27, 7, 10, 0) 48%,
+    rgba(16, 4, 6, 0.36) 100%
+  );
+}
+
+/* Vertical chapter dot rail */
+.chapter-rail {
+  position: fixed;
+  right: max(10px, env(safe-area-inset-right));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 8px 4px;
+}
+
+.rail-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 184, 57, 0.55);
+  background: rgba(251, 243, 224, 0.14);
+  cursor: pointer;
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+  padding: 0;
+}
+
+.rail-dot.active {
+  transform: scale(1.45);
+  background: var(--gold);
+  border-color: var(--ivory);
+  box-shadow: 0 0 10px rgba(234, 184, 57, 0.85);
+}
+
+/* Scroll container */
+.scroll-story {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+}
+
+.chapter {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: max(22px, env(safe-area-inset-top)) 18px max(28px, env(safe-area-inset-bottom));
+}
+
+.chapter-hero {
+  justify-content: space-between;
+  padding-top: max(54px, 9svh);
+  padding-bottom: max(36px, env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.chapter-bottom {
+  justify-content: flex-end;
+  padding-bottom: max(30px, 5svh);
+}
+
+.patrika-crest {
+  max-width: 440px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: radial-gradient(circle, rgba(28, 7, 10, 0.58) 0%, rgba(28, 7, 10, 0.12) 100%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.sanskrit-invocation {
+  font-family: 'Noto Sans Devanagari', serif;
+  font-size: clamp(1.05rem, 4.2vw, 1.35rem);
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 14px rgba(234, 184, 57, 0.45);
+  margin-bottom: 6px;
+}
+
+.hero-title {
+  font-family: 'Cinzel Decorative', 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.9rem, 7.6vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ivory);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.75);
+}
+
+.scroll-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ivory-soft);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+.scroll-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(234, 184, 57, 0.55);
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  background: rgba(28, 7, 10, 0.65);
+  animation: gentleBounce 1.8s ease-in-out infinite;
+}
+
+@keyframes gentleBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* Heirloom Patrika Plaque Card */
+.patrika-card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  padding: 26px 22px 24px;
+  border-radius: 18px;
+  background: linear-gradient(
+    165deg,
+    rgba(42, 11, 15, 0.82) 0%,
+    rgba(22, 6, 9, 0.88) 100%
+  );
+  border: 1px solid var(--maroon-border);
+  box-shadow:
+    0 18px 46px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px rgba(251, 243, 224, 0.07);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  text-align: center;
+}
+
+/* Traditional corner filigree */
+.corner-ornament {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba(234, 184, 57, 0.68);
+  pointer-events: none;
+}
+.corner-ornament.tl {
+  top: 8px;
+  left: 8px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+  border-top-left-radius: 4px;
+}
+.corner-ornament.tr {
+  top: 8px;
+  right: 8px;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  border-top-right-radius: 4px;
+}
+.corner-ornament.bl {
+  bottom: 8px;
+  left: 8px;
+  border-bottom: 2px solid;
+  border-left: 2px solid;
+  border-bottom-left-radius: 4px;
+}
+.corner-ornament.br {
+  bottom: 8px;
+  right: 8px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+  border-bottom-right-radius: 4px;
+}
+
+.eyebrow {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+
+.section-heading {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.55rem, 6vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--ivory);
+}
+
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px auto 14px;
+  width: 72%;
+}
+.gold-divider span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(234, 184, 57, 0.75), transparent);
+}
+.gold-divider i,
+.gold-divider .divider-motif {
+  font-style: normal;
+  font-size: 0.9rem;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.hosts-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.12rem, 4.4vw, 1.32rem);
+  font-weight: 600;
+  line-height: 1.42;
+  color: #ffe7ad;
+  white-space: pre-line;
+  margin-bottom: 10px;
+}
+
+.body-copy {
+  font-size: 0.93rem;
+  line-height: 1.62;
+  color: var(--ivory-soft);
+}
+
+/* Couple chapter */
+.couple-name {
+  font-family: 'Cinzel Decorative', 'Cormorant Garamond', serif;
+  font-size: clamp(1.75rem, 7vw, 2.35rem);
+  font-weight: 700;
+  color: #ffeaaf;
+  line-height: 1.15;
+}
+
+.parent-line {
+  font-size: 0.85rem;
+  color: var(--ivory-soft);
+  margin-top: 4px;
+}
+
+.weds-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 12px auto;
+  width: 68%;
+}
+.weds-emblem span {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(234, 184, 57, 0.6), transparent);
+}
+.weds-emblem em {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+
+.verse-note {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(234, 184, 57, 0.2);
+  font-family: 'Cormorant Garamond', 'Noto Sans Devanagari', serif;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #f8d88c;
+}
+
+/* Date & Time */
+.highlight-date {
+  margin-top: 8px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.25rem, 5vw, 1.55rem);
+  font-weight: 700;
+  color: #ffe8ad;
+}
+
+.tithi-line {
+  font-size: 0.84rem;
+  color: var(--ivory-soft);
+  margin-top: 3px;
+}
+
+.muhurat-pill {
+  display: inline-block;
+  margin: 12px auto 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(181, 36, 28, 0.35);
+  border: 1px solid rgba(234, 184, 57, 0.52);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #ffe59e;
+}
+
+.events-list {
+  list-style: none;
+  text-align: left;
+  display: grid;
+  gap: 8px;
+}
+
+.events-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(251, 243, 224, 0.05);
+  border: 1px solid rgba(234, 184, 57, 0.14);
+  font-size: 0.84rem;
+}
+
+.events-list .ev-name {
+  font-weight: 600;
+  color: var(--ivory);
+}
+
+.events-list .ev-when {
+  color: var(--gold);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Venue */
+.venue-hall {
+  margin-top: 4px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: #ffd778;
+}
+
+.address-block {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ivory);
+}
+
+.hospitality-note {
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--ivory-soft);
+  opacity: 0.9;
+}
+
+/* Special Thanks */
+.signed-line {
+  margin-top: 14px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* Google Maps touch button */
+.map-actions {
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn-maps {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 20px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #1f0905;
+  background: linear-gradient(135deg, #f8d264 0%, #dca023 100%);
+  box-shadow: 0 8px 24px rgba(220, 160, 35, 0.38);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.btn-maps:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(234, 184, 57, 0.38);
+  background: rgba(251, 243, 224, 0.06);
+  color: var(--ivory);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-secondary:active {
+  background: rgba(234, 184, 57, 0.16);
+}
+
+/* Slow, staggered content reveal as each chapter enters view */
+.reveal-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chapter.is-visible .reveal-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .scroll-arrow {
+    animation: none;
+  }
+}
